@@ -60,7 +60,31 @@ const games=[
 ['Premier League','Liverpool','Newcastle'],
 ['La Liga','Barcelona','Valencia']
 ];
-let current=0;
+let current=0; async function loadRealGames(){
+  try {
+    const date = new Date().toLocaleDateString('en-CA');
+    const response = await fetch(
+      'https://summer-sun-ba51.renishoxha246.workers.dev/fixtures?date=' + date
+    );
+    const data = await response.json();
+
+    if (!data.response || !data.response.length) return;
+
+    games.length = 0;
+
+    data.response.forEach(item => {
+      games.push([
+        item.league.name,
+        item.teams.home.name,
+        item.teams.away.name
+      ]);
+    });
+
+    filter('All');
+  } catch(error) {
+    console.log('Gabim:', error);
+  }
+}loadRealGames();
 function filter(league){
 document.getElementById('matches').innerHTML='';
 games.forEach((g,i)=>{
